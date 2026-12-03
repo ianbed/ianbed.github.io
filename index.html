@@ -52,11 +52,11 @@
         .photos{display:block; width:100%; height:auto; border-radius:8px; margin:2.5em 0 1em}
         footer{font-size:80%; color:var(--muted); text-align:right; font-style:italic}
         /* metrics strip */
-        .stats{display:flex; flex-wrap:wrap; gap:10px; margin:1.6em 0 2em; padding:0; list-style:none}
+        .stats{display:flex; flex-wrap:wrap; gap:10px; margin:.4em 0 1.6em; padding:0; list-style:none}
         .stats li{flex:1 1 120px; text-align:center; background:var(--chip); border:1px solid var(--rule); border-radius:10px; padding:.6em .4em}
-        .stats b{display:block; font-size:1.6em; line-height:1.1; color:var(--link)}
+        .stats b{display:block; font-size:1.6em; line-height:1.1; color:var(--link); font-variant-numeric:tabular-nums}
         .stats span{font-size:.8em; color:var(--muted)}
-        .note{font-size:.75em; color:var(--muted); margin:-1.6em 0 2em; text-align:right}
+        .note{font-size:.75em; color:var(--muted); margin:-1.2em 0 1.5em; text-align:right}
         /* research focus cards */
         .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px}
         .card{border:1px solid var(--rule); border-radius:10px; padding:.9em 1.1em; background:var(--chip)}
@@ -92,13 +92,6 @@
         </div>
     </header>
 
-    <ul class="stats">
-        <li><b>747</b><span>citations</span></li>
-        <li><b>15</b><span>h-index</span></li>
-        <li><b>26</b><span>journal articles</span></li>
-        <li><b>4</b><span>first-author papers</span></li>
-    </ul>
-    <p class="note">Source: <a href="https://scholar.google.com/citations?user=dYLSAVkAAAAJ&amp;hl=en">Google Scholar</a>, December 2026</p>
 
     <main>
         <p>I am a senior bioinformatics research scientist in the Bioinformatics and Biostatistics Core at Van Andel Institute in Grand Rapids, Michigan, collaborating with many labs @VAI and externally to analyze their genomic data. I am also faculty at the Van Andel Institute Graduate School.</p>
@@ -123,34 +116,41 @@
         </section>
         <section>
             <h2>Selected publications</h2>
+            <ul class="stats">
+                <li><b data-stat="citations">747</b><span>citations</span></li>
+                <li><b data-stat="h-index">15</b><span>h-index</span></li>
+                <li><b>26</b><span>journal articles</span></li>
+                <li><b>4</b><span>first-author papers</span></li>
+            </ul>
+            <p class="note">Source: <a href="https://scholar.google.com/citations?user=dYLSAVkAAAAJ&amp;hl=en">Google Scholar</a>, <span data-stat="as-of">December 2026</span></p>
             <ol class="pubs">
                 <li><a href="https://doi.org/10.1038/s41467-025-58145-2">Impact of BRCA mutations, age, surgical indication, and hormone status on the molecular phenotype of the human Fallopian tube</a> <span class="tag">First author</span>
                     <span class="auth"><b>Beddows I</b>, Djirackor S, Omran DK &hellip; Shen H</span>
-                    <span class="venue"><i>Nature Communications</i> (2025) &middot; 13 citations</span></li>
+                    <span class="venue"><i>Nature Communications</i> (2025) &middot; <span data-cites>13</span> citations</span></li>
                 <li><a href="https://doi.org/10.1158/0008-5472.can-23-1362">Cell state of origin impacts development of distinct endometriosis-related ovarian carcinoma histotypes</a> <span class="tag">First author</span>
                     <span class="auth"><b>Beddows I</b>, Fan H, Heinze K &hellip; Shen H</span>
-                    <span class="venue"><i>Cancer Research</i> (2024) &middot; 44 citations</span></li>
+                    <span class="venue"><i>Cancer Research</i> (2024) &middot; <span data-cites>44</span> citations</span></li>
                 <li><a href="https://doi.org/10.1158/2159-8290.cd-24-0805">Aged and <i>BRCA</i>-mutated stromal cells drive epithelial cell transformation</a>
                     <span class="auth">Garcia GL, Orellana T, Gorecki G &hellip; <b>Beddows I</b> &hellip; Coffman LG</span>
-                    <span class="venue"><i>Cancer Discovery</i> (2025) &middot; 16 citations</span></li>
+                    <span class="venue"><i>Cancer Discovery</i> (2025) &middot; <span data-cites>16</span> citations</span></li>
                 <li><a href="https://doi.org/10.1093/nar/gkae097">BISCUIT: an efficient, standards-compliant tool suite for simultaneous genetic and epigenetic inference in bulk and single-cell studies</a>
                     <span class="auth">Zhou W, Johnson BK, Morrison J, <b>Beddows I</b> &hellip; Shen H</span>
-                    <span class="venue"><i>Nucleic Acids Research</i> (2024) &middot; 55 citations</span></li>
+                    <span class="venue"><i>Nucleic Acids Research</i> (2024) &middot; <span data-cites>55</span> citations</span></li>
                 <li><a href="https://doi.org/10.1093/gpbjnl/qzag055">Tranquillyzer: A Neural Network Framework for Long-read Annotation and Demultiplexing</a>
                     <span class="auth">Semwal A, Morrison J, <b>Beddows I</b> &hellip; Shen H</span>
-                    <span class="venue"><i>Genomics, Proteomics &amp; Bioinformatics</i> (2026) &middot; 1 citations</span></li>
+                    <span class="venue"><i>Genomics, Proteomics &amp; Bioinformatics</i> (2026) &middot; <span data-cites>1</span> citations</span></li>
                 <li><a href="https://doi.org/10.1186/s13072-021-00401-y">Evaluation of whole-genome DNA methylation sequencing library preparation protocols</a>
                     <span class="auth">Morrison J, Koeman JM, Johnson BK &hellip; <b>Beddows I</b> &hellip; Shen H</span>
-                    <span class="venue"><i>Epigenetics &amp; Chromatin</i> (2021) &middot; 68 citations</span></li>
+                    <span class="venue"><i>Epigenetics &amp; Chromatin</i> (2021) &middot; <span data-cites>68</span> citations</span></li>
                 <li><a href="https://doi.org/10.3390/metabo11010029">Gut microbiota dysbiosis is associated with elevated bile acids in Parkinson’s disease</a>
                     <span class="auth">Li P, Killinger BA, Ensink E, <b>Beddows I</b> &hellip; Labrie V</span>
-                    <span class="venue"><i>Metabolites</i> (2021) &middot; 161 citations</span></li>
+                    <span class="venue"><i>Metabolites</i> (2021) &middot; <span data-cites>161</span> citations</span></li>
                 <li><a href="https://doi.org/10.1038/s41389-020-0224-1">Desmoplastic small round cell tumor is dependent on the EWS-WT1 transcription factor</a>
                     <span class="auth">Gedminas JM, Chasse MH, McBrairty M, <b>Beddows I</b> &hellip; Grohar PJ</span>
-                    <span class="venue"><i>Oncogenesis</i> (2020) &middot; 76 citations</span></li>
+                    <span class="venue"><i>Oncogenesis</i> (2020) &middot; <span data-cites>76</span> citations</span></li>
                 <li><a href="https://doi.org/10.1093/gbe/evx224">Population genomics in wild tomatoes—the interplay of divergence and admixture</a> <span class="tag">First author</span>
                     <span class="auth"><b>Beddows I</b>, Reddy A, Kloesges T, Rose LE</span>
-                    <span class="venue"><i>Genome Biology and Evolution</i> (2017) &middot; 39 citations</span></li>
+                    <span class="venue"><i>Genome Biology and Evolution</i> (2017) &middot; <span data-cites>39</span> citations</span></li>
             </ol>
             <p>Full list of publications on <a href="https://scholar.google.com/citations?user=dYLSAVkAAAAJ&amp;hl=en">Google Scholar</a>.</p>
         </section>
@@ -240,5 +240,33 @@
     </main>
 
     <footer>Last updated: Dec 3, 2026</footer>
+    <script>
+        // Count the stats-strip numbers up from 0 the first time the strip scrolls into view.
+        // Final values stay in the HTML (no-JS visitors and the monthly Scholar updater rely on them).
+        (function () {
+            var strip = document.querySelector('.stats');
+            if (!strip || !('IntersectionObserver' in window)) return;
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            var nums = Array.prototype.slice.call(strip.querySelectorAll('b'));
+            var targets = nums.map(function (el) { return parseInt(el.textContent, 10) || 0; });
+            nums.forEach(function (el) { el.textContent = '0'; });
+            var duration = 1600;
+            function run() {
+                var start = null;
+                function step(t) {
+                    if (start === null) start = t;
+                    var p = Math.min((t - start) / duration, 1);
+                    var eased = 1 - Math.pow(1 - p, 3);  // ease-out
+                    nums.forEach(function (el, i) { el.textContent = Math.round(targets[i] * eased); });
+                    if (p < 1) requestAnimationFrame(step);
+                }
+                requestAnimationFrame(step);
+            }
+            var io = new IntersectionObserver(function (entries) {
+                if (entries[0].isIntersecting) { io.disconnect(); run(); }
+            }, { threshold: 0.5 });
+            io.observe(strip);
+        })();
+    </script>
 </body>
 </html>
