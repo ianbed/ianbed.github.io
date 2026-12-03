@@ -1,57 +1,244 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="icon" href="favicon.ico">
-        <link href='https://fonts.googleapis.com/css?family=Open+Sans' rel='stylesheet' type='text/css'>
-    
-        <title>Ian Beddows</title>
-        <style>
-            html{margin:0; padding:0}
-            body{max-width:900px; margin:40px auto; padding:0 10px; font-size:18px; font-family: 'Open Sans', sans-serif; line-height:1.3; color:#555}
-            header{margin-bottom:3em;}
-            li{margin-bottom:0.3em}
-            hr{margin-top:2em; height:1px; border:none; color:#444; background-color:#444;}
-            pre{font-size: 14px;}
-            @media (prefers-color-scheme: dark){
-                body{color:#c9d1d9; background:#0d1117}
-                a:link{color:#58a6ff}
-                a:visited{color:#8e96f0}
-            }
-        </style>
-    </head>
-    
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ian Beddows</title>
+    <meta name="description" content="Ian Beddows, Senior Bioinformatics Research Scientist in the Bioinformatics and Biostatistics Core at Van Andel Institute, Grand Rapids, Michigan.">
+    <meta name="author" content="Ian Beddows">
+    <link rel="canonical" href="https://ianbed.github.io/">
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Ian Beddows">
+    <meta property="og:description" content="Senior Bioinformatics Research Scientist, Van Andel Research Institute Bioinformatics and Biostatistics Core.">
+    <meta property="og:url" content="https://ianbed.github.io/">
+    <meta property="og:image" content="https://ianbed.github.io/headshot.jpg">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--fg:#333; --muted:#666; --bg:#fff; --rule:#ddd; --link:#0b62c4; --visited:#5a4fcf; --chip:#eef2f7}
+        @media (prefers-color-scheme: dark){
+            :root{--fg:#c9d1d9; --muted:#8b949e; --bg:#0d1117; --rule:#30363d; --link:#58a6ff; --visited:#a5a0f5; --chip:#161b22}
+        }
+        html{margin:0; padding:0}
+        body{max-width:820px; margin:48px auto; padding:0 20px; font-size:18px; line-height:1.6;
+             font-family:'Open Sans', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+             color:var(--fg); background:var(--bg)}
+        a{color:var(--link); text-decoration:none}
+        a:visited{color:var(--visited)}
+        a:hover{text-decoration:underline}
+        h1{font-size:2.1em; margin:0 0 .15em; line-height:1.2}
+        h2{font-size:1.35em; margin:0 0 .7em}
+        h3{font-size:1em; margin:1.2em 0 .4em; color:var(--muted); font-weight:600}
+        .intro{display:flex; align-items:center; gap:28px; margin-bottom:2em}
+        .intro img{width:150px; height:150px; border-radius:50%; object-fit:cover; flex-shrink:0}
+        .role{color:var(--muted); margin:0 0 .6em; line-height:1.4}
+        .links{list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:6px 18px}
+        .links li{display:flex; align-items:center; gap:6px}
+        .links img{width:16px; height:16px}
+        .links svg{width:16px; height:16px; fill:currentColor}
+        section{border-top:1px solid var(--rule); padding-top:1.5em; margin-top:2em}
+        p{margin:0 0 1em}
+        /* CV entries: date column + description */
+        .cv{display:grid; grid-template-columns:9.5em 1fr; gap:.55em 1.2em; margin:0}
+        .cv dt{color:var(--muted); font-size:.9em; padding-top:.12em; white-space:nowrap}
+        .cv dd{margin:0}
+        .cv .org{display:block; color:var(--muted); font-size:.9em}
+        .cv ul{margin:.2em 0 0; padding-left:1.2em; font-size:.95em}
+        .chips{list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:8px}
+        .chips li{background:var(--chip); border:1px solid var(--rule); border-radius:999px; padding:.15em .8em; font-size:.9em}
+        .photos{display:block; width:100%; height:auto; border-radius:8px; margin:2.5em 0 1em}
+        footer{font-size:80%; color:var(--muted); text-align:right; font-style:italic}
+        /* metrics strip */
+        .stats{display:flex; flex-wrap:wrap; gap:10px; margin:1.6em 0 2em; padding:0; list-style:none}
+        .stats li{flex:1 1 120px; text-align:center; background:var(--chip); border:1px solid var(--rule); border-radius:10px; padding:.6em .4em}
+        .stats b{display:block; font-size:1.6em; line-height:1.1; color:var(--link)}
+        .stats span{font-size:.8em; color:var(--muted)}
+        .note{font-size:.75em; color:var(--muted); margin:-1.6em 0 2em; text-align:right}
+        /* research focus cards */
+        .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px}
+        .card{border:1px solid var(--rule); border-radius:10px; padding:.9em 1.1em; background:var(--chip)}
+        .card h4{margin:0 0 .3em; font-size:1em}
+        .card p{margin:0; font-size:.9em}
+        .card .meta{display:block; margin-top:.5em; font-size:.8em; color:var(--muted)}
+        /* publications */
+        .pubs{padding-left:1.2em; margin:0}
+        .pubs li{margin-bottom:1em}
+        .pubs .auth,.pubs .venue{display:block; font-size:.88em; color:var(--muted)}
+        .tag{display:inline-block; font-size:.7em; font-weight:600; padding:.05em .55em; border-radius:999px; border:1px solid var(--link); color:var(--link); vertical-align:middle; margin-left:.3em}
+        @media (max-width:600px){
+            body{margin:28px auto; font-size:17px}
+            .intro{flex-direction:column; align-items:flex-start; gap:16px}
+            .intro img{width:120px; height:120px}
+            .cv{grid-template-columns:1fr; gap:0}
+            .cv dd{margin-bottom:.9em}
+        }
+    </style>
+</head>
 
-    <body>
-        <h1>Ian Beddows</h1>
-        
-        <header>
-        <img src="headshot.jpg" alt="ian beddows headshot" width=150 height=150 
-            style="margin:10px 50px 10px 25px; float:left;">
-            
-        <p><a href="mailto:ian.beddows@vai.org">ian.beddows@vai.org</a>
-        
-        <p><img src="google_scholar.jpg" alt="" width=16 height=16 style="margin-right:3px;margin-bottom:-.1em"><a href="https://scholar.google.com/citations?user=dYLSAVkAAAAJ&hl=en"><b>Google Scholar</b></a>
-  
-        <p style="clear:both">I am a bioinformatics research scientist in the <a href="https://shenlab.vai.org/">Department of Epigenetics</a> and the <a href="https://steensmalab.vai.org/">Department of Cancer Biology</a> at Van Andel Research Institute in Grand Rapids, Michigan.
-        <p> I previously worked in the Bioinformatics and Biostatistics Core, collaborating with many labs @VAI and externally to analyze their genomic data.
-        <p> I have experience working with RNAseq, single cell sequencing (10x, Scale bio), long read (nanopore), WGS, WGBS, RNA and methylation array, ChIPseq, ATACseq, miRNAseq, and others.
-        <p> In 2009&ndash;2013 I did my BSc. in Ecology at Northern Michigan University in Marquette, Michigan. Thereafter, I did a MSc and PhD in Populationsgenetik from Heinrich-Heine Unviersity in Duesseldorf, Germany.
-        
-        <hr>
-        <h2>Teaching</h2>
-        <p>I am co-director of the graduate course, "Data Science and Bioinformatics" at the Van Andel Institute Graduate School. I have been teaching in this course since 2020.
-        
-        <hr>
-        <h2>Research</h2>
-        <p>See my <a href="https://scholar.google.com/citations?user=dYLSAVkAAAAJ&hl=en">Google Scholar page</a> for the complete list.
-        
-        
-        <p>
-        
-        <p style="margin-top:3em; font-size:80%; text-align:right; font-style:italic">Last updated: Feb 13, 2025
-        
-        <div><img src="personal_pics.png" width=100% alt="family" style="display:block; margin:1em 0"></div> 
-    </body>
+<body>
+    <header class="intro">
+        <img src="headshot.jpg" alt="Ian Beddows headshot" width="150" height="150">
+        <div>
+            <h1>Ian Beddows</h1>
+            <p class="role">Senior Bioinformatics Research Scientist<br>Bioinformatics and Biostatistics Core &middot; Van Andel Institute</p>
+            <ul class="links">
+                <li><a href="mailto:ian.beddows@vai.org">ian.beddows@vai.org</a></li>
+                <li><img src="google_scholar.jpg" alt="" width="16" height="16"><a href="https://scholar.google.com/citations?user=dYLSAVkAAAAJ&amp;hl=en">Google Scholar</a></li>
+                <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><a href="https://github.com/ianbed">GitHub</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <ul class="stats">
+        <li><b>747</b><span>citations</span></li>
+        <li><b>15</b><span>h-index</span></li>
+        <li><b>26</b><span>journal articles</span></li>
+        <li><b>4</b><span>first-author papers</span></li>
+    </ul>
+    <p class="note">Source: <a href="https://scholar.google.com/citations?user=dYLSAVkAAAAJ&amp;hl=en">Google Scholar</a>, December 2026</p>
+
+    <main>
+        <p>I am a senior bioinformatics research scientist in the Bioinformatics and Biostatistics Core at Van Andel Institute in Grand Rapids, Michigan, collaborating with many labs @VAI and externally to analyze their genomic data. I am also faculty at the Van Andel Institute Graduate School.</p>
+        <p>I have experience working with RNAseq, single cell sequencing (10x, Scale bio), long read (nanopore), WGS, WGBS, RNA and methylation array, ChIPseq, ATACseq, miRNAseq, and others.</p>
+
+        <section>
+            <h2>Research focus</h2>
+            <div class="cards">
+                <div class="card"><h4>DNA methylation &amp; epigenomics</h4>
+                    <p>Whole-genome bisulfite and enzymatic methyl-seq analysis, from library-prep benchmarking to the BISCUIT tool suite and its production Snakemake workflow.</p>
+                    <span class="meta"><i>Nucleic Acids Res</i> 2024 &middot; <i>Epigenetics &amp; Chromatin</i> 2021</span></div>
+                <div class="card"><h4>Cancer origins &amp; microenvironment</h4>
+                    <p>Cell-of-origin and stromal programs in ovarian and fallopian tube cancers, <i>BRCA</i>-mutant and aged stroma, and <i>NF1</i>-driven breast cancer.</p>
+                    <span class="meta"><i>Nat Commun</i> 2025 &middot; <i>Cancer Discov</i> 2025 &middot; <i>Cancer Res</i> 2024</span></div>
+                <div class="card"><h4>Single-cell &amp; long-read transcriptomics</h4>
+                    <p>10x, Scale Bio and nanopore data, including Tranquillyzer, a neural-network framework for long-read annotation and demultiplexing.</p>
+                    <span class="meta"><i>Genomics Proteomics Bioinformatics</i> 2026</span></div>
+                <div class="card"><h4>Reproducible pipelines</h4>
+                    <p>Snakemake workflows and point-and-click apps that run on the VAI HPC (Slurm) so labs can analyze their own data.</p>
+                    <span class="meta">RNA-seq, WGBS/EM-seq, CUT&amp;Tag</span></div>
+            </div>
+        </section>
+        <section>
+            <h2>Selected publications</h2>
+            <ol class="pubs">
+                <li><a href="https://doi.org/10.1038/s41467-025-58145-2">Impact of BRCA mutations, age, surgical indication, and hormone status on the molecular phenotype of the human Fallopian tube</a> <span class="tag">First author</span>
+                    <span class="auth"><b>Beddows I</b>, Djirackor S, Omran DK &hellip; Shen H</span>
+                    <span class="venue"><i>Nature Communications</i> (2025) &middot; 13 citations</span></li>
+                <li><a href="https://doi.org/10.1158/0008-5472.can-23-1362">Cell state of origin impacts development of distinct endometriosis-related ovarian carcinoma histotypes</a> <span class="tag">First author</span>
+                    <span class="auth"><b>Beddows I</b>, Fan H, Heinze K &hellip; Shen H</span>
+                    <span class="venue"><i>Cancer Research</i> (2024) &middot; 44 citations</span></li>
+                <li><a href="https://doi.org/10.1158/2159-8290.cd-24-0805">Aged and <i>BRCA</i>-mutated stromal cells drive epithelial cell transformation</a>
+                    <span class="auth">Garcia GL, Orellana T, Gorecki G &hellip; <b>Beddows I</b> &hellip; Coffman LG</span>
+                    <span class="venue"><i>Cancer Discovery</i> (2025) &middot; 16 citations</span></li>
+                <li><a href="https://doi.org/10.1093/nar/gkae097">BISCUIT: an efficient, standards-compliant tool suite for simultaneous genetic and epigenetic inference in bulk and single-cell studies</a>
+                    <span class="auth">Zhou W, Johnson BK, Morrison J, <b>Beddows I</b> &hellip; Shen H</span>
+                    <span class="venue"><i>Nucleic Acids Research</i> (2024) &middot; 55 citations</span></li>
+                <li><a href="https://doi.org/10.1093/gpbjnl/qzag055">Tranquillyzer: A Neural Network Framework for Long-read Annotation and Demultiplexing</a>
+                    <span class="auth">Semwal A, Morrison J, <b>Beddows I</b> &hellip; Shen H</span>
+                    <span class="venue"><i>Genomics, Proteomics &amp; Bioinformatics</i> (2026) &middot; 1 citations</span></li>
+                <li><a href="https://doi.org/10.1186/s13072-021-00401-y">Evaluation of whole-genome DNA methylation sequencing library preparation protocols</a>
+                    <span class="auth">Morrison J, Koeman JM, Johnson BK &hellip; <b>Beddows I</b> &hellip; Shen H</span>
+                    <span class="venue"><i>Epigenetics &amp; Chromatin</i> (2021) &middot; 68 citations</span></li>
+                <li><a href="https://doi.org/10.3390/metabo11010029">Gut microbiota dysbiosis is associated with elevated bile acids in Parkinson’s disease</a>
+                    <span class="auth">Li P, Killinger BA, Ensink E, <b>Beddows I</b> &hellip; Labrie V</span>
+                    <span class="venue"><i>Metabolites</i> (2021) &middot; 161 citations</span></li>
+                <li><a href="https://doi.org/10.1038/s41389-020-0224-1">Desmoplastic small round cell tumor is dependent on the EWS-WT1 transcription factor</a>
+                    <span class="auth">Gedminas JM, Chasse MH, McBrairty M, <b>Beddows I</b> &hellip; Grohar PJ</span>
+                    <span class="venue"><i>Oncogenesis</i> (2020) &middot; 76 citations</span></li>
+                <li><a href="https://doi.org/10.1093/gbe/evx224">Population genomics in wild tomatoes—the interplay of divergence and admixture</a> <span class="tag">First author</span>
+                    <span class="auth"><b>Beddows I</b>, Reddy A, Kloesges T, Rose LE</span>
+                    <span class="venue"><i>Genome Biology and Evolution</i> (2017) &middot; 39 citations</span></li>
+            </ol>
+            <p>Full list of publications on <a href="https://scholar.google.com/citations?user=dYLSAVkAAAAJ&amp;hl=en">Google Scholar</a>.</p>
+        </section>
+
+        <section>
+            <h2>Software &amp; workflows</h2>
+            <div class="cards">
+                <div class="card"><h4><a href="https://github.com/huishenlab/Biscuit_Snakemake_Workflow">Biscuit Snakemake Workflow</a></h4>
+                    <p>Snakemake pipeline for whole-genome bisulfite sequencing with BISCUIT: trimming, alignment, methylation calling and extensive QC.</p>
+                    <span class="meta">Co-lead developer &middot; 149 of 303 commits</span></div>
+                <div class="card"><h4><a href="https://github.com/vari-bbc/RNA-Seq-Workflow-App">RNA-Seq Workflow App</a></h4>
+                    <p>Shiny app that configures, launches and monitors the BBC RNA-seq Snakemake workflow on the VAI HPC without the command line.</p>
+                    <span class="meta">Lead developer &middot; 134 of 149 commits</span></div>
+                <div class="card"><h4><a href="https://github.com/vari-bbc/rnaseq_workflow">BBC bulk RNA-seq workflow</a></h4>
+                    <p>The Bioinformatics and Biostatistics Core&rsquo;s STAR&ndash;edgeR Snakemake workflow for bulk RNA-seq.</p>
+                    <span class="meta">Contributor &middot; 14 stars &middot; 17 forks</span></div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Appointments</h2>
+            <h3>Van Andel Institute, Grand Rapids, MI</h3>
+            <dl class="cv">
+                <dt>May 2026 &ndash; present</dt>
+                <dd>Senior Bioinformatics Research Scientist<span class="org">Bioinformatics and Biostatistics Core</span></dd>
+                <dt>Feb 2026 &ndash; present</dt>
+                <dd>Graduate School Faculty &ndash; Lecturer<span class="org">Van Andel Institute Graduate School</span></dd>
+                <dt>Jul 2026 &ndash; present</dt>
+                <dd>Admissions Committee<span class="org">Van Andel Institute Graduate School</span></dd>
+                <dt>2025 &ndash; May 2026</dt>
+                <dd>Senior Bioinformatics Research Scientist<span class="org"><a href="https://shenlab.vai.org/">Shen Lab</a></span></dd>
+                <dt>Jan 2021 &ndash; 2025</dt>
+                <dd>Bioinformatics Research Scientist<span class="org"><a href="https://shenlab.vai.org/">Shen Lab</a></span></dd>
+                <dt>Feb 2018 &ndash; 2021</dt>
+                <dd>Bioinformatics Research Scientist<span class="org">Bioinformatics and Biostatistics Core</span></dd>
+            </dl>
+            <h3>Michigan State University, East Lansing, MI</h3>
+            <dl class="cv">
+                <dt>2015 &ndash; 2016</dt>
+                <dd>Research Associate<span class="org">Department of Plant Biology</span></dd>
+            </dl>
+        </section>
+
+        <section>
+            <h2>Education</h2>
+            <dl class="cv">
+                <dt>2017</dt>
+                <dd>Ph.D. in Population Genetics<span class="org">Heinrich-Heine University, D&uuml;sseldorf, Germany</span></dd>
+                <dt>2014</dt>
+                <dd>M.S. in Population Genetics<span class="org">Heinrich-Heine University, D&uuml;sseldorf, Germany</span></dd>
+                <dt>2013</dt>
+                <dd>B.A. in Biology<span class="org">Northern Michigan University, Marquette, MI</span>
+                    <ul><li>Summa cum laude</li><li>Minor in German language</li></ul></dd>
+            </dl>
+        </section>
+
+        <section>
+            <h2>Teaching</h2>
+            <h3>Van Andel Institute Graduate School, Grand Rapids, MI</h3>
+            <dl class="cv">
+                <dt>2024 &ndash; 2026</dt>
+                <dd>Director &ndash; Data Analysis and Bioinformatics (8245)</dd>
+                <dt>2026</dt>
+                <dd>Director &ndash; Advanced Topics in Bioinformatics (9029)</dd>
+                <dt>2021 &ndash; 2023</dt>
+                <dd>Instructor &ndash; Data Analysis and Bioinformatics (8245)</dd>
+            </dl>
+        </section>
+
+        <section>
+            <h2>Workshops</h2>
+            <dl class="cv">
+                <dt>2026</dt>
+                <dd><a href="https://github.com/vari-bbc/single_cell_workshop_2026">Single Cell Workshop</a></dd>
+            </dl>
+        </section>
+
+        <section>
+            <h2>Skills</h2>
+            <ul class="chips">
+                <li>Python</li><li>R</li><li>Perl</li><li>Linux</li><li>Claude Code</li><li>Snakemake</li><li>R Shiny</li><li>Slurm / HPC</li><li>Git</li>
+            </ul>
+        </section>
+
+
+        <img class="photos" src="personal_pics.jpg" alt="family" width="1800" height="877" loading="lazy" decoding="async">
+    </main>
+
+    <footer>Last updated: Dec 3, 2026</footer>
+</body>
 </html>
